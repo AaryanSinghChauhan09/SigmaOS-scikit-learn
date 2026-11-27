@@ -7,3 +7,11 @@ sigmaos-scikit-learn --help
 ```
 ## License
 GPL-3.0-or-later
+
+## See Also
+
+Related SigmaOS **ml-dl** repositories:
+
+- [SigmaOS-pytorch](../SigmaOS-pytorch/README.md) — PyTorch model lifecycle management for SigmaOS
+- [SigmaOS-statsmodels](../SigmaOS-statsmodels/README.md) — Statsmodels statistical model management for SigmaOS
+- [SigmaOS-tensorflow](../SigmaOS-tensorflow/README.md) — TensorFlow model lifecycle management for SigmaOS
