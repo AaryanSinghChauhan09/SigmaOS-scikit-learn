@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-scikit-learn"
+version = "0.1.0"
+category = "ml-dl"
+description = "scikit-learn ML pipeline management for SigmaOS"
