@@ -1,52 +1,97 @@
 #![forbid(unsafe_code)]
 //! SigmaOS scikit-learn integration: ML pipeline and estimator management.
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum SklearnError {
-    #[error("pipeline not found: {0}")] PipelineNotFound(String),
-    #[error("not fitted: {0}")] NotFitted(String),
-    #[error("invalid cv_folds: {0}")] InvalidCvFolds(u32),
+    #[error("pipeline not found: {0}")]
+    PipelineNotFound(String),
+    #[error("not fitted: {0}")]
+    NotFitted(String),
+    #[error("invalid cv_folds: {0}")]
+    InvalidCvFolds(u32),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub enum Estimator { LogisticRegression, RandomForest, SVM, GradientBoosting, KNeighbors, NaiveBayes }
+pub enum Estimator {
+    LogisticRegression,
+    RandomForest,
+    SVM,
+    GradientBoosting,
+    KNeighbors,
+    NaiveBayes,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub enum PipelineState { Unfitted, Fitted, Evaluated }
+pub enum PipelineState {
+    Unfitted,
+    Fitted,
+    Evaluated,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SklearnPipeline {
-    pub name: String, pub estimator: Estimator, pub state: PipelineState,
-    pub cv_folds: u32, pub metrics: Vec<(String, f64)>,
+    pub name: String,
+    pub estimator: Estimator,
+    pub state: PipelineState,
+    pub cv_folds: u32,
+    pub metrics: Vec<(String, f64)>,
 }
 impl SklearnPipeline {
     pub fn new(name: &str, estimator: Estimator, cv_folds: u32) -> Result<Self, SklearnError> {
-        if cv_folds < 2 { return Err(SklearnError::InvalidCvFolds(cv_folds)); }
-        Ok(Self { name: name.into(), estimator, state: PipelineState::Unfitted, cv_folds, metrics: vec![] })
+        if cv_folds < 2 {
+            return Err(SklearnError::InvalidCvFolds(cv_folds));
+        }
+        Ok(Self {
+            name: name.into(),
+            estimator,
+            state: PipelineState::Unfitted,
+            cv_folds,
+            metrics: vec![],
+        })
     }
-    pub fn fit(&mut self) { self.state = PipelineState::Fitted; }
+    pub fn fit(&mut self) {
+        self.state = PipelineState::Fitted;
+    }
     pub fn evaluate(&mut self, metric: &str, value: f64) -> Result<(), SklearnError> {
-        if self.state == PipelineState::Unfitted { return Err(SklearnError::NotFitted(self.name.clone())); }
+        if self.state == PipelineState::Unfitted {
+            return Err(SklearnError::NotFitted(self.name.clone()));
+        }
         self.metrics.push((metric.into(), value));
         self.state = PipelineState::Evaluated;
         Ok(())
     }
 }
 
-pub struct SklearnManager { pipelines: Vec<SklearnPipeline> }
+pub struct SklearnManager {
+    pipelines: Vec<SklearnPipeline>,
+}
 impl SklearnManager {
-    pub fn new() -> Self { Self { pipelines: vec![] } }
-    pub fn add_pipeline(&mut self, p: SklearnPipeline) { self.pipelines.push(p); }
+    pub fn new() -> Self {
+        Self { pipelines: vec![] }
+    }
+    pub fn add_pipeline(&mut self, p: SklearnPipeline) {
+        self.pipelines.push(p);
+    }
     pub fn get_pipeline(&self, name: &str) -> Result<&SklearnPipeline, SklearnError> {
-        self.pipelines.iter().find(|p| p.name == name).ok_or_else(|| SklearnError::PipelineNotFound(name.into()))
+        self.pipelines
+            .iter()
+            .find(|p| p.name == name)
+            .ok_or_else(|| SklearnError::PipelineNotFound(name.into()))
     }
     pub fn fitted_pipelines(&self) -> Vec<&SklearnPipeline> {
-        self.pipelines.iter().filter(|p| p.state != PipelineState::Unfitted).collect()
+        self.pipelines
+            .iter()
+            .filter(|p| p.state != PipelineState::Unfitted)
+            .collect()
     }
 }
-impl Default for SklearnManager { fn default() -> Self { Self::new() } }
+impl Default for SklearnManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -85,7 +130,10 @@ mod tests {
         // Arrange
         let mgr = SklearnManager::new();
         // Act / Assert
-        assert!(matches!(mgr.get_pipeline("x"), Err(SklearnError::PipelineNotFound(_))));
+        assert!(matches!(
+            mgr.get_pipeline("x"),
+            Err(SklearnError::PipelineNotFound(_))
+        ));
     }
 
     #[test]
@@ -122,7 +170,9 @@ mod tests {
     #[test]
     fn test_zero_cv_folds_rejected_aaa() {
         // Arrange / Act / Assert
-        assert!(matches!(SklearnPipeline::new("x", Estimator::NaiveBayes, 0), Err(SklearnError::InvalidCvFolds(0))));
+        assert!(matches!(
+            SklearnPipeline::new("x", Estimator::NaiveBayes, 0),
+            Err(SklearnError::InvalidCvFolds(0))
+        ));
     }
-
 }
