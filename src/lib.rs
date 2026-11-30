@@ -87,4 +87,42 @@ mod tests {
         // Act / Assert
         assert!(matches!(mgr.get_pipeline("x"), Err(SklearnError::PipelineNotFound(_))));
     }
+
+    #[test]
+    fn test_pipeline_full_state_transition_aaa() {
+        // Arrange
+        let mut p = SklearnPipeline::new("pipe", Estimator::LogisticRegression, 3).unwrap();
+        // Act & Assert
+        assert_eq!(p.state, PipelineState::Unfitted);
+        p.fit();
+        assert_eq!(p.state, PipelineState::Fitted);
+        p.evaluate("f1", 0.8).unwrap();
+        assert_eq!(p.state, PipelineState::Evaluated);
+    }
+
+    #[test]
+    fn test_metrics_accumulate_across_evaluations_aaa() {
+        // Arrange
+        let mut p = SklearnPipeline::new("m", Estimator::SVM, 5).unwrap();
+        p.fit();
+        // Act
+        p.evaluate("acc", 0.9).unwrap();
+        p.evaluate("f1", 0.85).unwrap();
+        // Assert
+        assert_eq!(p.metrics.len(), 2);
+    }
+
+    #[test]
+    fn test_estimator_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(Estimator::RandomForest, Estimator::RandomForest);
+        assert_ne!(Estimator::SVM, Estimator::KNeighbors);
+    }
+
+    #[test]
+    fn test_zero_cv_folds_rejected_aaa() {
+        // Arrange / Act / Assert
+        assert!(matches!(SklearnPipeline::new("x", Estimator::NaiveBayes, 0), Err(SklearnError::InvalidCvFolds(0))));
+    }
+
 }
