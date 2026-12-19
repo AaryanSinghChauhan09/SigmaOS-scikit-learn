@@ -1,6 +1,6 @@
 ---
 name: sigmaos-scikit-learn-maintenance
-description: Maintain SigmaOS-scikit-learn (system): scikit-learn ML pipeline management for SigmaOS
+description: "Maintain SigmaOS-scikit-learn (system): scikit-learn ML pipeline management for SigmaOS"
 ---
 
 # SigmaOS-scikit-learn Maintenance & Parity Skill
