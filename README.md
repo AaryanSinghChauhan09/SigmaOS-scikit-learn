@@ -12,6 +12,6 @@ GPL-3.0-or-later
 
 Related SigmaOS **ml-dl** repositories:
 
-- [SigmaOS-pytorch](../SigmaOS-pytorch/README.md) — PyTorch model lifecycle management for SigmaOS
-- [SigmaOS-statsmodels](../SigmaOS-statsmodels/README.md) — Statsmodels statistical model management for SigmaOS
-- [SigmaOS-tensorflow](../SigmaOS-tensorflow/README.md) — TensorFlow model lifecycle management for SigmaOS
+- [SigmaOS-pytorch](https://github.com/AaryanSinghChauhan09/SigmaOS-pytorch) — PyTorch model lifecycle management for SigmaOS
+- [SigmaOS-statsmodels](https://github.com/AaryanSinghChauhan09/SigmaOS-statsmodels) — Statsmodels statistical model management for SigmaOS
+- [SigmaOS-tensorflow](https://github.com/AaryanSinghChauhan09/SigmaOS-tensorflow) — TensorFlow model lifecycle management for SigmaOS
