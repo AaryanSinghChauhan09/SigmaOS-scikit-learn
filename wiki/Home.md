@@ -4,7 +4,7 @@ scikit-learn ML pipeline management for SigmaOS
 
 ## Overview
 
-`SigmaOS-scikit-learn` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-scikit-learn` — scikit-learn ML pipeline management for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
