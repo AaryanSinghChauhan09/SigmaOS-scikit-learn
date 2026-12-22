@@ -6,7 +6,7 @@ scikit-learn ML pipeline management for SigmaOS
 
 SigmaOS-scikit-learn is a SigmaOS component. **Category:** ml-dl
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-scikit-learn`
 
 **Depends on:** (none)
 
