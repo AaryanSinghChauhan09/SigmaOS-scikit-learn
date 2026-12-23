@@ -3,6 +3,7 @@ name = "SigmaOS-scikit-learn"
 version = "0.1.0"
 category = "ml-dl"
 description = "scikit-learn ML pipeline management for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-scikit-learn"]
