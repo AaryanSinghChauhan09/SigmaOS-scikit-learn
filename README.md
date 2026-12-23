@@ -1,9 +1,9 @@
 # SigmaOS-scikit-learn
 
 - **Description:** scikit-learn ML pipeline management for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~264 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-scikit-learn`
 
 ## CLI
